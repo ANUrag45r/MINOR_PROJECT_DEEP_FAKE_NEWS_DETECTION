@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+env/
+
+# Large Model Files
+*.safetensors
+*.h5
+*.pt
+*.pth
+*.bin
+
+# Other
+.DS_Store

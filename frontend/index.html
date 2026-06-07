@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Authenticity Checker</title>
+    <meta name="description" content="Detect Fake News & Deepfake Images Instantly">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="app-body">
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="view active-view">
+        <div class="splash-content">
+            <h1 class="bounce-in">AI Authenticity Checker</h1>
+            <p class="fade-in-delayed">Detect Fake News & Deepfake Images Instantly</p>
+            <div class="spinner fade-in-delayed"></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app-container" class="hidden">
+        
+        <!-- Header / Navigation -->
+        <header>
+            <h2 id="home-link" style="cursor: pointer;">AI Authenticity Checker</h2>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <button id="theme-toggle" class="theme-btn">☀️ Day Mode</button>
+                <div id="current-mode">Dashboard</div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- Home Dashboard -->
+            <section id="home-view" class="view">
+                <div class="cards-container">
+                    <div class="card" id="card-fakenews">
+                        <div class="card-icon">📰</div>
+                        <h3>Fake News Detection</h3>
+                        <p>Analyze text content to verify if it is authentic or fabricated news.</p>
+                    </div>
+                    <div class="card" id="card-deepfake">
+                        <div class="card-icon">👤</div>
+                        <h3>Deepfake Selection</h3>
+                        <p>Upload an image to determine if it has been AI-generated or manipulated.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fake News Module -->
+            <section id="fakenews-view" class="view hidden">
+                <div class="module-container">
+                    <button class="back-btn">⬅ Back to Dashboard</button>
+                    <h2>Fake News Detection</h2>
+                    <p class="subtitle">Paste an article or snippet of news below:</p>
+                    <textarea id="news-input" placeholder="Enter news content here..." rows="8"></textarea>
+                    <button id="btn-check-news" class="primary-btn">Check Authenticity</button>
+                    
+                    <div id="news-result" class="result-box hidden">
+                        <div class="spinner hidden" id="news-loading"></div>
+                        <div id="news-output" class="hidden">
+                            <h3 id="news-label"></h3>
+                            <p id="news-confidence"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deepfake Module -->
+            <section id="deepfake-view" class="view hidden">
+                <div class="module-container">
+                    <button class="back-btn">⬅ Back to Dashboard</button>
+                    <h2>Deepfake Image Detection</h2>
+                    <p class="subtitle">Upload an image to check for AI manipulation.</p>
+                    
+                    <div class="upload-area" id="upload-area">
+                        <p>Drag & Drop an image here or <span class="browse-link">Browse</span></p>
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                        <img id="image-preview" class="hidden" alt="Preview">
+                    </div>
+                    
+                    <button id="btn-check-image" class="primary-btn" disabled>Analyze Image</button>
+                    
+                    <div id="image-result" class="result-box hidden">
+                        <div class="spinner hidden" id="image-loading"></div>
+                        <div id="image-output" class="hidden">
+                            <h3 id="image-label"></h3>
+                            <p id="image-confidence"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Developer Info Button & Modal -->
+    <button id="dev-btn" class="dev-btn" aria-label="Developer Information">👨‍💻</button>
+    
+    <div id="dev-modal" class="dev-modal hidden">
+        <div class="dev-modal-content">
+            <button id="dev-close" class="dev-close" aria-label="Close">&times;</button>
+            <div class="dev-profile">
+                <img src="anurag.jpeg" alt="Anurag Sinha" class="dev-photo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\'><rect width=\'100\' height=\'100\' fill=\'%23334155\'/><text x=\'50\' y=\'55\' font-family=\'Arial\' font-size=\'40\' fill=\'%23fff\' text-anchor=\'middle\'>👨‍💻</text></svg>'">
+                <h3>Anurag Sinha</h3>
+                <p class="dev-degree">B.Tech Computer Science and Engineering</p>
+                <p class="dev-uni">NIT-PATNA</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
